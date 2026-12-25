@@ -1,0 +1,11 @@
+build/
+DerivedData/
+*.ipa
+*.xcarchive
+*.xcuserstate
+xcuserdata/
+app/VPort.xcodeproj/
+assets/
+game.wasm
+.DS_Store
+*.sha256
