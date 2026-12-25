@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Install & FAQ
+    url: https://github.com/OWNER/VPort/blob/main/docs/FAQ.md
+    about: Read this before opening an issue — most launch crashes are memory.
