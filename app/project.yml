@@ -1,0 +1,34 @@
+name: VPort
+options:
+  bundleIdPrefix: site.vport
+  deploymentTarget:
+    iOS: "16.0"
+  createIntermediateGroups: true
+
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    ARCHS: arm64
+    ONLY_ACTIVE_ARCH: NO
+    CODE_SIGN_ENTITLEMENTS: VPort.entitlements
+
+targets:
+  VPort:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources
+      - path: "${VPORT_ASSETS:-assets}"
+        type: folder
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: site.vport.app
+        INFOPLIST_FILE: Info.plist
+        TARGETED_DEVICE_FAMILY: "1"
+        OTHER_LDFLAGS: ["-L$(SRCROOT)/../build", "-lvport_engine"]
+    dependencies:
+      - sdk: Metal.framework
+      - sdk: MetalKit.framework
+      - sdk: GameController.framework
+      - sdk: AVFoundation.framework
